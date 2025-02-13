@@ -10,11 +10,15 @@ buildscript {
     repositories {
         google()
         mavenCentral()
+        maven {
+            url '../mavenLocal'
+        }
     }
     dependencies {
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+        classpath("org.smallfataar:plugin:0.0.1")
     }
 }
 
