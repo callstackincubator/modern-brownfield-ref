@@ -45,11 +45,11 @@ android {
 
 publishing {
     publications {
-        create<MavenPublication>("react-brownfield-${buildType}") {
+        create<MavenPublication>("react-brownfield") {
             groupId = "com.callstack.react"
             artifactId = "react-brownfield"
             version = "0.0.1-local"
-            artifact("$moduleBuildDir/outputs/aar/react-brownfield-${buildType}.aar")
+            artifact("$moduleBuildDir/outputs/aar/react-brownfield-release.aar")
 
             pom {
                 withXml {

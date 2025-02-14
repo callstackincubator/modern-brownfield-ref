@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.callstack.testapp"
+    namespace = "com.callstack.nativehost"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.callstack.testapp"
+        applicationId = "com.callstack.nativehost"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

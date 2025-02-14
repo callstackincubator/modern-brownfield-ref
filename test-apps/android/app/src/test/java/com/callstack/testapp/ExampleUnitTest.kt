@@ -1,4 +1,4 @@
-package com.callstack.testapp
+package com.callstack.nativehost
 
 import org.junit.Test
 

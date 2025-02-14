@@ -1,15 +1,6 @@
 #! /bin/bash
 
-BUILD_TYPE="Debug"
-
-for arg in "$@"; do
-  case $arg in
-    --release)
-      BUILD_TYPE="Release"
-      shift
-      ;;
-  esac
-done
+BUILD_TYPE="Release"
 
 trap 'echo "Build interrupted"; exit 1' INT
 

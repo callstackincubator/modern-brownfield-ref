@@ -1,4 +1,4 @@
-package com.callstack.testapp
+package com.callstack.nativehost
 
 import android.os.Bundle
 import android.view.LayoutInflater

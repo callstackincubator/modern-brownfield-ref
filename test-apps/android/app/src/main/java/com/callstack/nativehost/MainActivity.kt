@@ -1,4 +1,4 @@
-package com.callstack.testapp
+package com.callstack.nativehost
 
 import android.os.Bundle
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -7,7 +7,7 @@ import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
-import com.callstack.testapp.databinding.ActivityMainBinding
+import com.callstack.nativehost.databinding.ActivityMainBinding
 import com.callstack.react.RNBridgeManager
 
 class MainActivity : AppCompatActivity() {
