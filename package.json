@@ -7,7 +7,9 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "build": "./scripts/build_xcframework.sh",
+    "build:release": "./scripts/build_xcframework.sh --release"
   },
   "dependencies": {
     "react": "18.3.1",
