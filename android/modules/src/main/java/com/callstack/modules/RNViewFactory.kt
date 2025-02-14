@@ -16,7 +16,7 @@ object RNViewFactory {
         val instanceManager: ReactInstanceManager? = reactNativeHost?.reactInstanceManager
         reactView.startReactApplication(
             instanceManager,
-            "HelloWorld",
+            "BrownfieldRef",
             params,
         )
         return reactView

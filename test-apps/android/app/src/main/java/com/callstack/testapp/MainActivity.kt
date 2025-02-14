@@ -17,10 +17,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        RNBridgeManager.shared.initialize(this.application)
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        RNBridgeManager.shared.initialize(this.application)
 
         val navView: BottomNavigationView = binding.navView
 
