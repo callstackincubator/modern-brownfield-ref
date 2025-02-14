@@ -10,3 +10,7 @@ pushd android
 ./gradlew modules:bundleReleaseAar
 
 echo '✅ AAR bundled successfully: android/modules/build/outputs/aar/modules-release.aar'
+
+./gradlew publishToMavenLocal
+
+echo '✅ AAR published to mavenLocal'

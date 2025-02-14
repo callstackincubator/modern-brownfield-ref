@@ -57,7 +57,7 @@ publishing {
             groupId = "com.callstack.modules"
             artifactId = "reactmodules"
             version = "0.0.1-local"
-            artifact("$moduleBuildDir/outputs/aar/reactmodules-release.aar")
+            artifact("$moduleBuildDir/outputs/aar/modules-release.aar")
 
             pom {
                 withXml {
