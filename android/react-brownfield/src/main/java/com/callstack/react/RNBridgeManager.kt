@@ -1,4 +1,4 @@
-package com.callstack.modules
+package com.callstack.react
 
 import android.app.Application
 import com.facebook.react.ReactNativeHost

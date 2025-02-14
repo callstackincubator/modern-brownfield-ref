@@ -15,7 +15,7 @@ val moduleBuildDir: Directory = layout.buildDirectory.get()
 val autolinkingJavaSources = "generated/autolinking/src/main/java"
 
 android {
-    namespace = "com.callstack.modules"
+    namespace = "com.callstack.react"
     compileSdk = 34
 
     defaultConfig {
@@ -45,11 +45,11 @@ android {
 
 publishing {
     publications {
-        create<MavenPublication>("mavenAar") {
-            groupId = "com.callstack.modules"
-            artifactId = "reactmodules"
+        create<MavenPublication>("react-brownfield-${buildType}") {
+            groupId = "com.callstack.react"
+            artifactId = "react-brownfield"
             version = "0.0.1-local"
-            artifact("$moduleBuildDir/outputs/aar/modules-release.aar")
+            artifact("$moduleBuildDir/outputs/aar/react-brownfield-${buildType}.aar")
 
             pom {
                 withXml {

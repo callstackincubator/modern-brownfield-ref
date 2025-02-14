@@ -8,7 +8,7 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.callstack.testapp.databinding.ActivityMainBinding
-import com.callstack.modules.RNBridgeManager
+import com.callstack.react.RNBridgeManager
 
 class MainActivity : AppCompatActivity() {
 
