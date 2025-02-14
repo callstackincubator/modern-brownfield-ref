@@ -20,6 +20,9 @@ android {
 
     defaultConfig {
         minSdk = 24
+
+        buildConfigField("boolean", "IS_NEW_ARCHITECTURE_ENABLED", properties["newArchEnabled"].toString())
+        buildConfigField("boolean", "IS_HERMES_ENABLED", properties["hermesEnabled"].toString())
     }
 
     compileOptions {
@@ -29,17 +32,6 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
-    }
-
-    buildTypes {
-        release {
-            buildConfigField("boolean", "IS_NEW_ARCHITECTURE_ENABLED", properties["newArchEnabled"].toString())
-            buildConfigField("boolean", "IS_HERMES_ENABLED", properties["hermesEnabled"].toString())
-        }
-        debug {
-            buildConfigField("boolean", "IS_NEW_ARCHITECTURE_ENABLED", properties["newArchEnabled"].toString())
-            buildConfigField("boolean", "IS_HERMES_ENABLED", properties["hermesEnabled"].toString())
-        }
     }
 
     sourceSets {
@@ -82,8 +74,8 @@ publishing {
 }
 
 dependencies {
-    api("com.facebook.react:react-android:0.77.0-rc.2")
-    api("com.facebook.react:hermes-android:0.77.0-rc.2")
+    api("com.facebook.react:react-android:0.77.0")
+    api("com.facebook.react:hermes-android:0.77.0")
 }
 
 tasks.register<Copy>("copyAutolinkingSources") {

@@ -8,6 +8,7 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.callstack.testapp.databinding.ActivityMainBinding
+import com.callstack.modules.RNBridgeManager
 
 class MainActivity : AppCompatActivity() {
 
@@ -18,6 +19,8 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        RNBridgeManager.shared.initialize(this.application)
 
         val navView: BottomNavigationView = binding.navView
 

@@ -39,7 +39,7 @@ android {
 }
 
 dependencies {
-
+    implementation("com.callstack.modules:reactmodules:0.0.1-local")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
