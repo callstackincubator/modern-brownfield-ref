@@ -11,8 +11,7 @@
     "test": "jest",
     "brownfield:ios": "./scripts/build_xcframework.sh",
     "brownfield:ios:release": "./scripts/build_xcframework.sh --release",
-    "brownfield:android": "./scripts/build-aar.sh",
-    "brownfield:android:release": "./scripts/publish-aar.sh"
+    "brownfield:android": "./scripts/build-aar.sh"
   },
   "dependencies": {
     "react": "18.3.1",
