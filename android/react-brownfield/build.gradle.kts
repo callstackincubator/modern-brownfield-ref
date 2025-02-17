@@ -49,7 +49,7 @@ publishing {
             groupId = "com.callstack.react"
             artifactId = "react-brownfield"
             version = "0.0.1-local"
-            artifact("$moduleBuildDir/outputs/aar/react-brownfield-release.aar")
+            artifact("$moduleBuildDir/outputs/aar/react-brownfield-debug.aar")
 
             pom {
                 withXml {

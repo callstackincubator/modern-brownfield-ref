@@ -1,18 +1,19 @@
 #! /bin/bash
 
-BUILD_TYPE="Release"
-
-trap 'echo "Build interrupted"; exit 1' INT
-
 # Exit immediately if any command returns a non-zero status
 set -e
+
+BUILD_TYPE="Debug"
+BUILD_TYPE_LOWERCASE=$(echo "$BUILD_TYPE" | tr '[:upper:]' '[:lower:]')
+
+trap 'echo "Build interrupted"; exit 1' INT
 
 pushd android
 ./gradlew clean
 ./gradlew react-brownfield:bundle${BUILD_TYPE}Aar
 
-echo '✅ AAR built successfully: android/react-brownfield/build/outputs/aar/react-brownfield-${BUILD_TYPE,,}.aar'
+echo "✅ AAR built successfully: android/react-brownfield/build/outputs/aar/react-brownfield-${BUILD_TYPE_LOWERCASE}.aar"
 
 ./gradlew publishToMavenLocal
 
-echo '✅ AAR published ${BUILD_TYPE} to mavenLocal: com.callstack.react:react-brownfield'
+echo "✅ AAR published $BUILD_TYPE to mavenLocal: com.callstack.react:react-brownfield"
