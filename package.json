@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "build": "./scripts/build_xcframework.sh",
+    "brownfield:ios": "./scripts/build_xcframework.sh",
     "build:release": "./scripts/build_xcframework.sh --release"
   },
   "dependencies": {
