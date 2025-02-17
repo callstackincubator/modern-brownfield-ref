@@ -10,7 +10,7 @@
     "start": "react-native start",
     "test": "jest",
     "brownfield:ios": "./scripts/build_xcframework.sh",
-    "build:release": "./scripts/build_xcframework.sh --release"
+    "brownfield:ios:release": "./scripts/build_xcframework.sh --release"
   },
   "dependencies": {
     "react": "18.3.1",
