@@ -63,7 +63,7 @@ function App(): React.JSX.Element {
   };
 
   // @ts-expect-error
-  const isBridgeless = !!global.RN$Bridgeless;
+  const isBridgeless = 'RN$Bridgeless' in global && RN$Bridgeless === true;
 
   return (
     <SafeAreaView style={backgroundStyle}>
