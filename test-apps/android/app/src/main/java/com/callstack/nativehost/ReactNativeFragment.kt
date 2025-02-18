@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.fragment.app.Fragment
 import com.callstack.react.RNViewFactory
+import com.callstack.react.RootComponent
 
 class ReactNativeFragment : Fragment() {
     override fun onCreateView(
@@ -13,5 +14,5 @@ class ReactNativeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): FrameLayout? =
-        this.context?.let { RNViewFactory.createFrameLayout(it, requireActivity()) }
+        this.context?.let { RNViewFactory.createFrameLayout(it, requireActivity(), RootComponent.Main) }
 }

@@ -48,7 +48,7 @@ object RNViewFactory {
         val reactView = ReactRootView(context)
         reactView.startReactApplication(
             instanceManager,
-            componentName,
+            rootComponent.key,
             launchOptions,
         )
 
