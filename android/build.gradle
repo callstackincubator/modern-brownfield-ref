@@ -13,8 +13,10 @@ buildscript {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/callstack/big-fat-aar")
             credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_TOKEN")
+                def localProperties = new Properties()
+                file("local.properties").withInputStream { localProperties.load(it) }
+                username = localProperties.getProperty("github_username")
+                password = localProperties.getProperty("github_token")
             }
         }
         mavenCentral()
