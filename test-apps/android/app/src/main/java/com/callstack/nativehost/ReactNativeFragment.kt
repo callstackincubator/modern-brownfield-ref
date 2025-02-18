@@ -13,6 +13,7 @@ class ReactNativeFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?,
-    ): FrameLayout? =
-        this.context?.let { RNViewFactory.createFrameLayout(it, requireActivity(), RootComponent.Main) }
+    ): FrameLayout {
+        return RNViewFactory.createFrameLayout(requireContext(), requireActivity(), RootComponent.Main)
+    }
 }
