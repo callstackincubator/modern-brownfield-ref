@@ -2,13 +2,11 @@ import UIKit
 import ReactBrownfield
 
 class ViewController: UIViewController {
-  var reactBrownfieldRootViewManager: ReactBrownfieldRootViewManager?
   
   override func viewDidLoad() {
     super.viewDidLoad()
-    reactBrownfieldRootViewManager = ReactBrownfieldRootViewManager()
     do {
-      view = reactBrownfieldRootViewManager!.loadView(
+      view = ReactBrownfieldRootViewManager.shared.loadView(
         moduleName: "BrownfieldRef",
         initialProps: nil,
         launchOptions: nil

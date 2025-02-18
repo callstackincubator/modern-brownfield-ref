@@ -4,12 +4,12 @@ internal import ReactAppDependencyProvider
 
 import UIKit
 
-/// The main entry point for loading React Native views
 public class ReactBrownfieldRootViewManager {
+    public static let shared = ReactBrownfieldRootViewManager()
     var reactNativeFactory: RCTReactNativeFactory?
     var reactNativeDelegate: RCTReactNativeFactoryDelegate?
   
-    public init() {
+    private init() {
       reactNativeDelegate = ReactNativeDelegate()
       reactNativeDelegate?.dependencyProvider = RCTAppDependencyProvider()
       reactNativeFactory = RCTReactNativeFactory(delegate: reactNativeDelegate!)
