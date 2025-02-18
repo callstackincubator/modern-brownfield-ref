@@ -2,8 +2,8 @@ package com.callstack.nativehost
 
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.fragment.app.Fragment
 import com.callstack.react.RNViewFactory
 
@@ -12,8 +12,6 @@ class ReactNativeFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?,
-    ): View? =
-        this.context?.let {
-            RNViewFactory.createFrameLayout(it)
-        }
+    ): FrameLayout? =
+        this.context?.let { RNViewFactory.createFrameLayout(it, requireActivity()) }
 }
