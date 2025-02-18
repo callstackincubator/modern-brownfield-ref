@@ -35,7 +35,7 @@ class RNBridgeManager {
         SoLoader.init(application, OpenSourceMergedSoMapping)
         if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
             // If you opted-in for the New Architecture, we load the native entry point for this app.
-            load()
+            load(true, true, true)
         }
         val reactApp = object : ReactApplication {
             override val reactNativeHost: ReactNativeHost =

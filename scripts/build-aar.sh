@@ -3,7 +3,7 @@
 # Exit immediately if any command returns a non-zero status
 set -e
 
-BUILD_TYPE="Debug"
+BUILD_TYPE="Release"
 BUILD_TYPE_LOWERCASE=$(echo "$BUILD_TYPE" | tr '[:upper:]' '[:lower:]')
 
 trap 'echo "Build interrupted"; exit 1' INT

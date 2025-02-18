@@ -18,7 +18,7 @@ object RNViewFactory {
         val reactHost = RNBridgeManager.shared.getReactHost()
         val instanceManager: ReactInstanceManager? = RNBridgeManager.shared.getReactNativeHost()?.reactInstanceManager
         if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
-            val reactDelegate = reactHost?.let { CustomReactDelegate(activity, it, "BrownFieldRN", params) }!!
+            val reactDelegate = reactHost?.let { CustomReactDelegate(activity, it, "BrownfieldRef", params) }!!
             
             val lifecycleObserver = object : DefaultLifecycleObserver {
                 override fun onResume(owner: LifecycleOwner) {

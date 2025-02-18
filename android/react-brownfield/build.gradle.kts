@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.bigfataar.plugin")
     `maven-publish`
+    id("com.facebook.react")
 }
 
 repositories {
@@ -39,6 +40,7 @@ android {
             assets.srcDirs("$appBuildDir/generated/assets/createBundleReleaseJsAndAssets")
             res.srcDirs("$appBuildDir/generated/res/createBundleReleaseJsAndAssets")
             java.srcDirs("$moduleBuildDir/$autolinkingJavaSources")
+            jniLibs.srcDirs("libs")
         }
     }
 }
@@ -49,7 +51,7 @@ publishing {
             groupId = "com.callstack.react"
             artifactId = "react-brownfield"
             version = "0.0.1-local"
-            artifact("$moduleBuildDir/outputs/aar/react-brownfield-debug.aar")
+            artifact("$moduleBuildDir/outputs/aar/react-brownfield-release.aar")
 
             pom {
                 withXml {
@@ -84,8 +86,19 @@ tasks.register<Copy>("copyAutolinkingSources") {
     into("$moduleBuildDir/$autolinkingJavaSources")
 }
 
+tasks.register<Copy>("copyLibSources") {
+    dependsOn(":app:generateCodegenSchemaFromJavaScript")
+    dependsOn(":app:stripReleaseDebugSymbols")
+    dependsOn(":react-brownfield:generateCodegenSchemaFromJavaScript")
+    from("${appBuildDir}/intermediates/stripped_native_libs/release/stripReleaseDebugSymbols/out/lib")
+    into("${rootProject.projectDir}/react-brownfield/libs")
+    include("**/libappmodules.so", "**/libreact_codegen_rnscreens.so", "**/libreact_codegen_safeareacontext.so")
+}
+
 tasks.named("preBuild").configure{
     dependsOn("copyAutolinkingSources")
+    dependsOn("copyLibSources")
+    
     val buildType = when {
         gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) } -> "Release"
         else -> "Debug"
