@@ -35,31 +35,22 @@ class RNBridgeManager {
         SoLoader.init(application, OpenSourceMergedSoMapping)
         if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
             // If you opted-in for the New Architecture, we load the native entry point for this app.
-            load(true, true, true)
+            load()
         }
+
         val reactApp = object : ReactApplication {
             override val reactNativeHost: ReactNativeHost =
                 object : DefaultReactNativeHost(application) {
-                    override fun getUseDeveloperSupport(): Boolean {
-                        return BuildConfig.DEBUG
-                    }
-
                     override fun getPackages(): MutableList<ReactPackage> {
-                        val packages: MutableList<ReactPackage> =
-                            PackageList(application).packages
-                        return packages
+                        return PackageList(application).packages
                     }
 
-                    override fun getJSMainModuleName(): String {
-                        return "index"
-                    }
+                    override fun getJSMainModuleName(): String = "index"
+                    override fun getBundleAssetName(): String = "index.android.bundle"
 
-                    override fun getBundleAssetName(): String {
-                        return "index.android.bundle"
-                    }
+                    override fun getUseDeveloperSupport() = BuildConfig.DEBUG
 
-                    override val isNewArchEnabled: Boolean =
-                        BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
+                    override val isNewArchEnabled: Boolean = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
                     override val isHermesEnabled: Boolean = BuildConfig.IS_HERMES_ENABLED
                 }
 

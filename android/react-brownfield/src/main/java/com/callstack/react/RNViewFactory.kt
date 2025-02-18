@@ -6,21 +6,26 @@ import android.widget.FrameLayout
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import com.facebook.react.ReactDelegate
 import com.facebook.react.ReactInstanceManager
 import com.facebook.react.ReactRootView
+
+enum class RootComponent(val key: String) {
+    Main("main")
+}
 
 object RNViewFactory {
     fun createFrameLayout(
         context: Context,
         activity: FragmentActivity,
-        params: Bundle? = null,
+        rootComponent: RootComponent,
+        launchOptions: Bundle? = null,
     ): FrameLayout {
         val reactHost = RNBridgeManager.shared.getReactHost()
-        val instanceManager: ReactInstanceManager? = RNBridgeManager.shared.getReactNativeHost()?.reactInstanceManager
         if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
-            val reactDelegate = reactHost?.let { CustomReactDelegate(activity, it, "BrownfieldRef", params) }!!
-            
-            val lifecycleObserver = object : DefaultLifecycleObserver {
+            val reactDelegate = ReactDelegate(activity, reactHost!!, rootComponent.key, launchOptions)
+
+            activity.lifecycle.addObserver(object : DefaultLifecycleObserver {
                 override fun onResume(owner: LifecycleOwner) {
                     reactDelegate.onHostResume()
                 }
@@ -33,19 +38,20 @@ object RNViewFactory {
                     reactDelegate.onHostDestroy()
                     owner.lifecycle.removeObserver(this) // Cleanup to avoid leaks
                 }
-            }
+            })
 
-            activity.lifecycle.addObserver(lifecycleObserver)
             reactDelegate.loadApp()
-            return reactDelegate.reactRootView as FrameLayout
+            return reactDelegate.reactRootView!!
         }
 
+        val instanceManager: ReactInstanceManager? = RNBridgeManager.shared.getReactNativeHost()?.reactInstanceManager
         val reactView = ReactRootView(context)
         reactView.startReactApplication(
             instanceManager,
-            "BrownfieldRef",
-            params,
+            componentName,
+            launchOptions,
         )
+
         return reactView
     }
 }
