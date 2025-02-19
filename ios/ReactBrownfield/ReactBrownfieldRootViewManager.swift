@@ -41,7 +41,7 @@ class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
         #if DEBUG
             RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
         #else
-            Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+            Bundle(for: Self.self).url(forResource: "main", withExtension: "jsbundle")
         #endif
     }
 }
