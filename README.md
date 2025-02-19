@@ -14,10 +14,10 @@ This repo showcases reference implementation of Callstack's modern brownfield ap
 
 ## Supported things
 
-| Feature              | iOS | Android |
-| -------------------- | --- | ------- |
-| RN 0.77 old-arch     | ✅   | ✅       |
-| RN 0.78 new+old arch | ✅   | ✅       |
+| Feature           | iOS     | Android |
+| ----------------- | ------- | ------- |
+| React Native      | 0.78    | 0.78    |
+| React Native arch | new+old | new+old |
 
 ## Building
 
