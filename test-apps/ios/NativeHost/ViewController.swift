@@ -7,7 +7,7 @@ class ViewController: UIViewController {
     super.viewDidLoad()
     do {
       view = ReactBrownfieldRootViewManager.shared.loadView(
-        moduleName: "BrownfieldRef",
+        moduleName: "main",
         initialProps: nil,
         launchOptions: nil
       )
