@@ -43,7 +43,6 @@ android {
             assets.srcDirs("$appBuildDir/generated/assets/createBundleReleaseJsAndAssets")
             res.srcDirs("$appBuildDir/generated/res/createBundleReleaseJsAndAssets")
             java.srcDirs("$moduleBuildDir/$autolinkingJavaSources")
-            jniLibs.srcDirs("libs")
         }
         getByName("release") {
             jniLibs.srcDirs("libsRelease")
@@ -78,8 +77,11 @@ publishing {
             pom {
                 withXml {
                     asNode().apply {
+                        //removing all dependencies added by "from(components.getByName("default"))" to pom file
+                        //as it adds RN libraries like react-native-svg
                         (get("dependencies") as? groovy.util.NodeList)?.forEach { remove(it as groovy.util.Node) }
-
+                        
+                        //re-adding api dependencies (react-android & hermes-android)
                         appendNode("dependencies").apply {
                             configurations.getByName("api").allDependencies.forEach { dependency ->
                                 appendNode("dependency").apply {
@@ -137,7 +139,8 @@ androidComponents {
         }
     }
 }
-
+//removing RN dependencies like e.g. react-native-svg 
+//added by "from(components.getByName("default"))" to "module" file
 tasks.register("removeDependenciesFromModuleFile") {
     doLast {
         file("$moduleBuildDir/publications/react-brownfield/module.json").run {
