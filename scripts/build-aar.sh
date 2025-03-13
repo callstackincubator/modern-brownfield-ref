@@ -10,8 +10,8 @@ pushd android
 ./gradlew react-brownfield:bundleReleaseAar
 ./gradlew react-brownfield:bundleDebugAar
 
-echo "✅ AARs built successfully: android/react-brownfield/build/outputs/aar/"
+echo -e "✅ AARs built successfully: \n android/react-brownfield/build/outputs/aar/react-brownfield-debug.arr \n android/react-brownfield/build/outputs/aar/react-brownfield-release.arr"
 
  ./gradlew publishToMavenLocal
 
-echo "✅ AARs published $BUILD_TYPE to mavenLocal: com.callstack.react:react-brownfield"
+echo "✅ AARs published to mavenLocal: com.callstack.react:react-brownfield"
