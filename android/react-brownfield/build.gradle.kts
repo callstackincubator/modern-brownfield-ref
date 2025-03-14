@@ -76,23 +76,13 @@ publishing {
 
             pom {
                 withXml {
-                    asNode().apply {
-                        //removing all dependencies added by "from(components.getByName("default"))" to pom file
-                        //as it adds RN libraries like react-native-svg
-                        (get("dependencies") as? groovy.util.NodeList)?.forEach { remove(it as groovy.util.Node) }
-                        
-                        //re-adding api dependencies (react-android & hermes-android)
-                        appendNode("dependencies").apply {
-                            configurations.getByName("api").allDependencies.forEach { dependency ->
-                                appendNode("dependency").apply {
-                                    appendNode("groupId", dependency.group)
-                                    appendNode("artifactId", dependency.name)
-                                    appendNode("version", dependency.version)
-                                    appendNode("scope", "compile")
-                                }
-                            }
-                        }
-                    }
+                    //removing RN dependencies like e.g. react-native-svg 
+                    //added by "from(components.getByName("default"))" to pom file
+                    val dependenciesNode = (asNode().get("dependencies") as groovy.util.NodeList).first() as groovy.util.Node
+                    dependenciesNode.children()
+                        .filterIsInstance<groovy.util.Node>()
+                        .filter { (it.get("groupId") as groovy.util.NodeList).text() == rootProject.name }
+                        .forEach { dependenciesNode.remove(it) }
                 }
             }
         }
@@ -146,7 +136,7 @@ tasks.register("removeDependenciesFromModuleFile") {
         file("$moduleBuildDir/publications/react-brownfield/module.json").run {
             val json = inputStream().use { JsonSlurper().parse(it) as Map<String, Any> }
             (json["variants"] as? List<MutableMap<String, Any>>)?.forEach { variant ->
-                (variant["dependencies"] as? MutableList<Map<String, Any>>)?.removeAll { it["group"] == "BrownfieldRef" } //from build/publications/react-brownfield/module.json - dependencies like react-native-svg etc
+                (variant["dependencies"] as? MutableList<Map<String, Any>>)?.removeAll { it["group"] == rootProject.name }
             }
             writer().use { it.write(JsonOutput.prettyPrint(JsonOutput.toJson(json))) }
         }
