@@ -14,6 +14,7 @@
     "brownfield:android": "./scripts/build-aar.sh"
   },
   "dependencies": {
+    "@callstack/react-native-brownfield": "1.0.0-rc.2",
     "react": "19.0.0",
     "react-native": "0.78.0"
   },

@@ -5,7 +5,7 @@ trap 'echo "Build interrupted"; exit 1' INT
 
 CDPATH=${CDPATH:-"$SCRIPT_DIR/../ios"}
 WORKSPACE=${WORKSPACE:-"BrownfieldRef"}
-SCHEME=${SCHEME:-"ReactBrownfield"}
+SCHEME=${SCHEME:-"ReactBrownfieldFramework"}
 CONFIGURATION=${CONFIGURATION:-"Debug"}
 
 for arg in "$@"; do
@@ -43,7 +43,7 @@ xcodebuild \
   -framework "./frameworks/device/$SCHEME.framework" \
   -framework "./frameworks/simulator/$SCHEME.framework" \
   -output "$SCHEME.xcframework" || { echo "Failed to create XCFramework"; exit 1; }
- 
+
 echo -e "Cleaning up temporary files... \n"
 rm -rf "./frameworks"
 
